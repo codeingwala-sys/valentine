@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Puchku Pie ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #ff4e8a, #7a5cff, #ff8ac6, #5f27cd);
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+    color: white;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.container { max-width: 900px; }
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2rem; }
+p { font-size: 1.2rem; line-height: 1.6; }
+
+.btn {
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s ease;
+}
+
+.btn:hover { transform: scale(1.1); }
+
+.primary { background: white; color: #ff2d75; }
+
+.no {
+    background: black;
+    color: white;
+    position: relative;
+}
+
+.button-group {
+    position: relative;
+    height: 120px;
+}
+
+/* Photo Slider */
+.slider img {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.5);
+}
+
+/* Gift Box */
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+.gift:hover { transform: scale(1.2) rotate(10deg); }
+
+/* Floating Hearts Ambient */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-120vh); }
+}
+
+/* Celebration Overlay */
+#celebration {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    z-index: 999;
+}
+
+#celebration h1 {
+    font-size: 3rem;
+    color: #ff8ac6;
+}
+
+/* LOCK SCREEN */
+#lockScreen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #1a002b, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.lockBox {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    text-align: center;
+}
+
+.lockBox input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    margin-top: 10px;
+}
+
+.lockBox button {
+    margin-top: 10px;
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+
+#kissSection {
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+#kissMessage {
+    color: #ff8ac6;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+    <div class="lockBox">
+        <h2>Private for Puchku Pie 💌</h2>
+        <input type="password" id="password" placeholder="Enter secret word">
+        <button onclick="unlock()">Unlock ❤️</button>
+
+        <p id="error"></p>
+
+        <div id="kissSection" style="display:none;">
+    <p id="kissMessage"></p>
+    <p id="kissIncrement"></p>
+    <p>Kisses You Owe Me 😘: <span id="kissCount">0</span></p>
+</div>
+
+    </div>
+</div>
+
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SECTION 1 -->
+<section>
+<div class="container">
+    <h1>Hey Puchku Pie ❤️</h1>
+    <p>
+        Baby… from the moment you entered my life,  
+        everything started feeling different.
+    </p>
+    <button class="btn primary" onclick="scrollToSection(1)">Continue ➜</button>
+</div>
+</section>
+
+<!-- SECTION 2 PHOTO SLIDER -->
+<section>
+<div class="container">
+    <h2>Our Little Moments, Baba 💞</h2>
+    <div class="slider">
+        <img id="sliderImage" src="photo1.jpg">
+    </div>
+    <br>
+    <button class="btn primary" onclick="prev()">⟵</button>
+    <button class="btn primary" onclick="next()">⟶</button>
+    <br><br>
+    <button class="btn primary" onclick="scrollToSection(2)">Something Special ➜</button>
+</div>
+</section>
+
+
+<!-- SECTION 3 GIFT -->
+<section>
+<div class="container">
+    <h2>Shona… I have something for you 🎁</h2>
+    <div class="gift" onclick="openGift()">🎁</div>
+    <p id="giftText"></p>
+    <br>
+    <button class="btn primary" onclick="scrollToSection(3)">Final Question ➜</button>
+</div>
+</section>
+
+<section>
+<div class="container">
+    <h2>A Letter For You, Shona 💌</h2>
+    <p id="typewriter"></p>
+    <button class="btn primary" onclick="scrollToSection(4)">Continue ➜</button>
+</div>
+</section>
+
+<!-- SECTION 4 PROPOSAL -->
+<section>
+<div class="container">
+    <h1>Baby…</h1>
+    <h2>Will you be my Valentine?</h2>
+    <p>For now… and forever? 💖</p>
+
+    <div class="button-group">
+        <button class="btn primary" id="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+        <button class="btn no" id="noBtn">No 🙈</button>
+    </div>
+</div>
+</section>
+
+<!-- CELEBRATION SCREEN -->
+<div id="celebration">
+    <h1>You said YES 💍✨</h1>
+    <p>Forever starts now, my shona ❤️</p>
+</div>
+
+<script>
+function scrollToSection(index) {
+    const sections = document.querySelectorAll("section");
+    if (sections[index]) {
+        sections[index].scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+}
+
+
+/* Music autoplay on first click */
+document.body.addEventListener("click", () => {
+    document.getElementById("bgMusic").play();
+}, { once: true });
+
+/* Photo Slider */
+const images = ["photo1.jpg", "photo2.jpg", "photo3.jpg","photo4.jpg"];
+let current = 0;
+
+function next() {
+    current = (current + 1) % images.length;
+    document.getElementById("sliderImage").src = images[current];
+}
+
+function prev() {
+    current = (current - 1 + images.length) % images.length;
+    document.getElementById("sliderImage").src = images[current];
+}
+
+let kissCounter = 0;
+
+function unlock() {
+    const pass = document.getElementById("password").value;
+    const correctPassword = "mrs.puchkupal";
+
+    if (pass.toLowerCase() === correctPassword) {
+        document.getElementById("lockScreen").style.display = "none";
+    } else {
+        kissCounter++;
+
+        // Show kiss section only after first wrong attempt
+        document.getElementById("kissSection").style.display = "block";
+
+        document.getElementById("kissMessage").innerText =
+            "Wrong password... you owe me one kiss 😘";
+
+        document.getElementById("kissIncrement").innerText =
+            "1 kiss ++";
+
+        document.getElementById("kissCount").innerText = kissCounter;
+    }
+}
+
+
+
+const text = "You are not just someone I like... you are the calm in my chaos, the smile in my worst days, and the future I quietly dream about, someone with whom i want to spend my whole life with and can't even stay away from without talking to... you are the best part of my life, the best person and the best thing that happened to me. No matter what i will always be there to irritate you and ador you hehee... I love you my puchku piee";
+let i = 0;
+
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("typewriter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 40);
+    }
+}
+
+window.onload = typeEffect;
+
+
+/* Gift Reveal */
+function openGift() {
+    document.getElementById("giftText").innerHTML =
+        "Inside this gift is my heart… and it belongs to you, puchku pie ❤️";
+}
+
+
+/* Moving No Button */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function () {
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 150 - 75;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+function launchConfetti() {
+    const canvas = document.createElement("canvas");
+    canvas.style.position = "fixed";
+    canvas.style.inset = "0";
+    canvas.style.pointerEvents = "none";
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let pieces = [];
+
+    for (let i = 0; i < 150; i++) {
+        pieces.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height,
+            size: Math.random()*6+4,
+            speed: Math.random()*3+2
+        });
+    }
+
+    function update(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        pieces.forEach(p=>{
+            ctx.fillStyle = "hsl("+Math.random()*360+",100%,60%)";
+            ctx.fillRect(p.x,p.y,p.size,p.size);
+            p.y += p.speed;
+        });
+        requestAnimationFrame(update);
+    }
+    update();
+}
+
+const yesBtn = document.getElementById("yesBtn");
+
+document.addEventListener("mousemove", function(e) {
+    const rect = yesBtn.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width/2);
+    const dy = e.clientY - (rect.top + rect.height/2);
+    const distance = Math.sqrt(dx*dx + dy*dy);
+
+    if(distance < 120){
+        yesBtn.style.transform = "scale(1.2)";
+    } else {
+        yesBtn.style.transform = "scale(1)";
+    }
+});
+
+
+/* Yes Click Celebration */
+function yesClicked() {
+    document.getElementById("celebration").style.display = "flex";
+    launchHearts();
+    launchConfetti();
+
+}
+
+/* Continuous Ambient Hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => { heart.remove(); }, 10000);
+}, 500);
+
+/* Celebration Hearts Burst */
+function launchHearts() {
+    for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = "3s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => { heart.remove(); }, 3000);
+    }
+}
+</script>
+
+</body>
+</html>
